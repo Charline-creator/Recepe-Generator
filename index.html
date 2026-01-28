@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recette Mystère — Tirage</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#111111" />
+</head>
+<body>
+  <header>
+    <h1>Recette Mystère</h1>
+    <p class="sub">Tire 2 ingrédients + 1 contrainte + 1 technique</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Réglages</h2>
+
+      <div class="row">
+        <label>Ingrédients à tirer</label>
+        <input id="nIngredients" type="number" min="0" max="10" value="2" />
+      </div>
+      <div class="row">
+        <label>Contraintes à tirer</label>
+        <input id="nConstraints" type="number" min="0" max="10" value="1" />
+      </div>
+      <div class="row">
+        <label>Techniques à tirer</label>
+        <input id="nTechniques" type="number" min="0" max="10" value="1" />
+      </div>
+
+      <div class="row">
+        <label class="chk">
+          <input id="noRepeat" type="checkbox" checked />
+          Sans répétition (retire les items tirés)
+        </label>
+      </div>
+
+      <div class="btns">
+        <button id="drawBtn">🎲 Tirer</button>
+        <button id="resetBtn" class="secondary">↩︎ Réinitialiser</button>
+      </div>
+
+      <hr />
+
+      <h3>Minuteur</h3>
+      <div class="timer">
+        <button id="prep1">1:00 préparation</button>
+        <button id="talk2">2:00 présentation</button>
+        <button id="stopTimer" class="secondary">Stop</button>
+      </div>
+      <div id="timerDisplay" class="timerDisplay">00:00</div>
+    </section>
+
+    <section class="card">
+      <h2>Résultat</h2>
+      <div class="result">
+        <div>
+          <h3>Ingrédients</h3>
+          <ul id="outIngredients"></ul>
+        </div>
+        <div>
+          <h3>Contrainte(s)</h3>
+          <ul id="outConstraints"></ul>
+        </div>
+        <div>
+          <h3>Technique(s)</h3>
+          <ul id="outTechniques"></ul>
+        </div>
+      </div>
+      <p id="warning" class="warning"></p>
+    </section>
+
+    <section class="card">
+      <h2>Éditer les listes</h2>
+      <p class="hint">Une ligne = un item. Sauvegarde automatique sur ton téléphone (localStorage).</p>
+
+      <div class="editGrid">
+        <div>
+          <h3>Ingrédients</h3>
+          <textarea id="txtIngredients" rows="10"></textarea>
+        </div>
+        <div>
+          <h3>Contraintes</h3>
+          <textarea id="txtConstraints" rows="10"></textarea>
+        </div>
+        <div>
+          <h3>Techniques</h3>
+          <textarea id="txtTechniques" rows="10"></textarea>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button id="saveLists" class="secondary">💾 Sauvegarder</button>
+        <button id="restoreDefaults" class="secondary">🧼 Revenir aux listes par défaut</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Recette Mystère — offline-friendly</small>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // PWA (可选)：如果你放了 service-worker.js
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+    }
+  </script>
+</body>
+</html>
